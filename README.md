@@ -1,474 +1,247 @@
-# Hotel Booking Demand Analysis
+# Hotel Booking Demand Analysis | Excel Portfolio Project
 
 ## Project Overview
 
-This project analyzes hotel booking demand data to identify booking patterns, customer behavior, and factors associated with booking cancellations.
+This project analyzes hotel booking data to understand booking demand, customer behavior, cancellation patterns, and the factors associated with booking cancellations.
 
-The objective is to help hotels understand demand patterns, identify cancellation risks, improve occupancy planning, and make data-driven business decisions.
+The analysis was completed entirely in **Microsoft Excel**, using data analysis techniques, PivotTables, formulas, charts, and an interactive dashboard to transform raw booking records into meaningful business insights.
 
-The project was developed as an **Excel-based business analytics project**, supported by Python for data preparation and exploratory analysis.
+The dataset contains **119,390 hotel booking records** from City Hotels and Resort Hotels.
 
----
+## Business Problem
 
-# Business Problem
+Hotel cancellations can affect revenue, occupancy planning, staffing, and resource allocation. Understanding cancellation patterns can help hotel management make better operational and commercial decisions.
 
-Hotels need to understand:
+This project addresses the following business questions:
 
-* When booking demand is highest and lowest.
-* Which customer types generate the most bookings.
-* Which market segments and distribution channels contribute the most reservations.
-* Which factors are associated with higher cancellation rates.
-* How customer and booking behavior can be used to improve revenue stability and occupancy planning.
+- What percentage of hotel bookings are canceled?
+- How do cancellation rates differ between City Hotels and Resort Hotels?
+- How does the time between booking and arrival relate to cancellations?
+- Which customer types and market segments have higher cancellation rates?
+- How do deposit policies relate to booking cancellations?
+- Which months experience the highest booking demand?
+- What practical actions could hotels take to reduce cancellation risk?
 
-This project analyzes these questions using exploratory data analysis, business-focused metrics, and an interactive Excel dashboard.
+## Dataset
 
----
+- **Dataset:** Hotel Booking Demand
+- **Total records:** 119,390
+- **Total columns:** 32
+- **Hotel types:** City Hotel and Resort Hotel
+- **Analysis tool:** Microsoft Excel
 
-# Dataset
+The dataset includes information about booking status, arrival dates, lead time, length of stay, customer type, market segment, distribution channel, deposit type, and other booking characteristics.
 
-The dataset contains hotel booking records with information about:
+## Tools Used
 
-* Hotel type
-* Booking details
-* Customer type
-* Stay duration
-* Market segment
-* Distribution channel
-* Room type
-* Pricing information
-* Cancellation status
-* Previous booking and cancellation history
-* Arrival information
+- **Microsoft Excel:** Data preparation, analysis, calculations, PivotTables, charts, and dashboard development.
+- **Excel formulas:** Cancellation-rate calculations, summary metrics, and analysis.
+- **Markdown:** Project documentation and GitHub README.
 
-### Dataset Size
+No Python or Python-based data analysis libraries were used in this project.
 
-* **Rows:** 119,390
-* **Columns:** 32
+## Project Workflow
 
----
+1. **Data understanding:** Reviewed the dataset structure, fields, and booking attributes.
+2. **Data quality assessment:** Examined missing values, duplicate records, and data consistency.
+3. **Data preparation:** Organized the data and created analysis categories and calculated metrics in Excel.
+4. **Exploratory data analysis:** Used PivotTables, formulas, and charts to investigate cancellation patterns and booking demand.
+5. **Dashboard development:** Presented key metrics and findings in an Excel dashboard.
+6. **Business recommendations:** Translated the findings into practical recommendations for hotel management.
 
-# Tools Used
+## Data Cleaning and Quality Assessment
 
-## Data Analysis
+The initial data quality assessment identified the following issues:
 
-* Python
-* Pandas
-* NumPy
+| Data quality check | Result |
+|---|---:|
+| Original records | 119,390 |
+| Exact duplicate records identified | 31,994 |
+| Records remaining after excluding exact duplicates for comparison | 87,396 |
+| Duplicate records as a percentage of the original dataset | 26.80% |
+| Missing values in `country` | 488 |
+| Missing values in `agent` | 16,340 |
+| Missing values in `company` | 112,593 |
 
-## Data Visualization
+Duplicate records were identified and investigated as part of the data quality assessment. The figures above describe the duplicate comparison and do not, by themselves, imply that the original dataset was permanently deduplicated.
 
-* Matplotlib
-* Seaborn
+Missing values were assessed in the context of their fields. In particular, the large number of missing `company` values and the missing `agent` values require consideration when interpreting those fields.
 
-## Dashboard & Business Analysis
+## Exploratory Data Analysis
 
-* Microsoft Excel
+The analysis focused on the following areas:
 
-## Documentation
+- Overall booking and cancellation performance.
+- Cancellation rates by hotel type.
+- The relationship between lead time and cancellation behavior.
+- Cancellation patterns across deposit types.
+- Differences between market segments and distribution channels.
+- Customer-type cancellation patterns.
+- Monthly booking demand.
 
-* Markdown
+## Key Business Findings
 
----
+### 1. Overall Cancellation Performance
 
-# Project Workflow
+- **Total canceled bookings:** 44,224
+- **Overall cancellation rate:** 37.04%
+- **Average lead time:** 104.01 days
+- **Average stay duration:** 3.43 days
 
-## 1. Data Understanding
+Approximately 37% of bookings were canceled, making cancellation management an important area for hotel operations.
 
-The dataset was examined to understand:
+### 2. Hotel Type Comparison
 
-* Dataset structure
-* Column meanings
-* Data types
-* Booking-related variables
-* Customer-related variables
-* Cancellation-related variables
+| Hotel type | Total bookings | Cancellation rate |
+|---|---:|---:|
+| City Hotel | 79,330 | 41.73% |
+| Resort Hotel | 40,060 | 27.76% |
 
----
+City Hotels had a higher cancellation rate than Resort Hotels. Hotel management could investigate differences in customer behavior, booking channels, and reservation policies to understand this gap.
 
-## 2. Data Cleaning & Quality Assessment
+### 3. Lead Time and Cancellation
 
-Data quality checks included:
+| Lead-time category | Cancellation rate |
+|---|---:|
+| 0–30 days | 18.56% |
+| 31–90 days | 37.70% |
+| 91–180 days | 44.71% |
+| 181+ days | 57.01% |
 
-* Missing-value analysis
-* Duplicate-record investigation
-* Data-type validation
-* Consistency checks
-* Outlier and data-quality investigation
+The cancellation rate increased across the analyzed lead-time categories. Bookings made further in advance were associated with higher cancellation rates, suggesting that early reservations may require different monitoring and booking policies.
 
-### Missing Values
+This is an observed association and does not establish that lead time alone causes cancellations.
 
-Missing values were identified in:
+### 4. Deposit Type
 
-* `country` → 488
-* `agent` → 16,340
-* `company` → 112,593
+| Deposit type | Cancellation rate |
+|---|---:|
+| No Deposit | 28.38% |
+| Non Refund | 99.36% |
+| Refundable | 22.22% |
 
-### Duplicate Records
+The Non Refund category had an exceptionally high cancellation rate in this dataset. This result should be validated and interpreted carefully before changing deposit policies, as it may reflect particular booking circumstances or data characteristics.
 
-The dataset contained:
+### 5. Market Segment
 
-* **119,390 original records**
-* **31,994 exact duplicate records**
-* **87,396 unique records**
-* **26.80% duplicate rate**
+| Market segment | Cancellation rate |
+|---|---:|
+| Groups | 61.06% |
+| Online TA | 36.72% |
+| Offline TA/TO | 34.32% |
+| Aviation | 21.94% |
+| Corporate | 18.73% |
+| Direct | 15.34% |
+| Complementary | 13.06% |
 
-Duplicate records were **identified and investigated** as part of the data-quality assessment.
+Groups had the highest cancellation rate among the listed market segments. Direct bookings had a considerably lower cancellation rate than bookings from several travel-agency-related segments.
 
----
+The Undefined segment contained only two bookings and was excluded from meaningful comparison because the sample was too small to support a reliable conclusion.
 
-# Feature Engineering
+### 6. Distribution Channel
 
-Business-focused features were created to support the analysis, including:
+| Distribution channel | Cancellation rate |
+|---|---:|
+| TA/TO | 41.03% |
+| Corporate | 22.08% |
+| GDS | 19.17% |
+| Direct | 17.46% |
 
-* Total guests
-* Total stay duration
-* Date-based features
-* Lead-time categories
-* Cancellation-rate metrics
-* Revenue-related metrics
-* Booking-demand metrics
+The TA/TO channel had the highest cancellation rate among the listed distribution channels. This may help management identify channels that require closer monitoring and further investigation.
 
-These features allowed the raw booking data to be transformed into meaningful business measures.
+### 7. Customer Type
 
----
+| Customer type | Cancellation rate |
+|---|---:|
+| Transient | 40.75% |
+| Contract | 30.96% |
+| Transient-Party | 25.43% |
+| Group | 10.23% |
 
-# Exploratory Data Analysis
+Transient bookings had the highest cancellation rate among the listed customer types, while Group bookings had the lowest rate in this particular customer-type comparison.
 
-The project analyzed hotel booking behavior across multiple business dimensions.
+These results refer to the `customer_type` field and should not be confused with the separate market-segment analysis.
 
-## Booking Demand Analysis
+### 8. Monthly Booking Demand
 
-The analysis examined:
+August showed the highest booking demand in the analysis. Understanding seasonal booking patterns can help hotels plan staffing, inventory, pricing, and other operational resources.
 
-* Monthly booking demand
-* Hotel type
-* Customer type
-* Market segment
-* Distribution channel
-* Top booking countries
-* Arrival patterns
-* Stay duration
+## Business Recommendations
 
----
+Based on the findings, the following actions could be considered:
 
-## Cancellation Analysis
+1. **Monitor high-risk bookings:** Pay closer attention to bookings with long lead times, given their higher observed cancellation rates.
+2. **Review City Hotel cancellations:** Investigate why City Hotels experience higher cancellation rates than Resort Hotels.
+3. **Evaluate group booking policies:** Review group reservation terms, confirmation procedures, and cancellation conditions.
+4. **Investigate deposit-type results:** Validate the unusually high cancellation rate in the Non Refund category before making policy changes.
+5. **Review distribution-channel performance:** Work with channels that show higher cancellation rates to understand booking quality and customer behavior.
+6. **Plan for seasonal demand:** Use monthly booking patterns to support staffing and operational planning during high-demand periods.
+7. **Track performance regularly:** Monitor cancellation rates and booking trends over time to determine whether operational changes are effective.
 
-Cancellation behavior was analyzed by:
+These recommendations are based on observed patterns in the dataset. Further investigation would be needed to establish causes and estimate the impact of specific interventions.
 
-* Lead-time category
-* Deposit type
-* Market segment
-* Customer type
-* Hotel type
-* Distribution channel
-* Previous cancellation history
-* Repeat guests
-* Arrival month
-* Meal plan
-* Room type
+## Excel Dashboard
 
-Cancellation rates were calculated as:
+The project includes an Excel dashboard designed to present key performance indicators, booking trends, and cancellation patterns in an accessible format.
 
-**Cancellation Rate = Cancelled Bookings / Total Bookings × 100**
+The dashboard supports the exploration of booking performance and comparisons across hotel types and booking characteristics.
 
----
+## Key Project Metrics
 
-# Key Business Findings
+| Metric | Result |
+|---|---:|
+| Total bookings | 119,390 |
+| Canceled bookings | 44,224 |
+| Overall cancellation rate | 37.04% |
+| Average lead time | 104.01 days |
+| Average stay duration | 3.43 days |
+| City Hotel cancellation rate | 41.73% |
+| Resort Hotel cancellation rate | 27.76% |
+| Duplicate records identified | 31,994 |
 
-## 1. City Hotels generated the majority of bookings
+## Dashboard Preview
 
-City Hotels accounted for approximately **79,330 bookings**, compared with **40,060 bookings** for Resort Hotels.
+The following screenshots provide visual previews of the project and its Excel analysis.
 
----
+### Dashboard and Analysis Screenshots
 
-## 2. City Hotels also had a higher cancellation rate
+![Hotel booking analysis screenshot 146](images/Screenshot%20(146).png)
 
-* City Hotel → **41.73%**
-* Resort Hotel → **27.76%**
+![Hotel booking analysis screenshot 147](images/Screenshot%20(147).png)
 
-This indicates a significantly higher cancellation risk for City Hotel reservations.
+![Hotel booking analysis screenshot 148](images/Screenshot%20(148).png)
 
----
+![Hotel booking analysis screenshot 149](images/Screenshot%20(149).png)
 
-## 3. Longer lead times were associated with higher cancellation rates
+![Hotel booking analysis screenshot 150](images/Screenshot%20(150).png)
 
-Cancellation rates increased substantially as booking lead time increased:
+![Hotel booking analysis screenshot 151](images/Screenshot%20(151).png)
 
-* 0–30 days → **18.56%**
-* 31–90 days → **37.70%**
-* 91–180 days → **44.71%**
-* 181+ days → **57.01%**
+![Hotel booking analysis screenshot 152](images/Screenshot%20(152).png)
 
-This suggests that long-lead bookings require stronger cancellation-management strategies.
+## Project Files
 
----
+- `hotel_booking_demand_analysis.xlsx` — Excel workbook containing the analysis and dashboard.
+- `README.md` — Project overview, analytical findings, and business recommendations.
+- `images/` — Screenshots used to preview the project on GitHub.
 
-## 4. Non-refundable bookings had an extremely high cancellation rate
+## Skills Demonstrated
 
-Cancellation rates by deposit type were:
+- Data analysis using Microsoft Excel
+- Data quality assessment
+- Data preparation and validation
+- PivotTables and formula-based calculations
+- Exploratory data analysis
+- Data visualization and dashboard development
+- Business insight generation
+- Analytical communication and documentation
 
-* No Deposit → **28.38%**
-* Non Refund → **99.36%**
-* Refundable → **22.22%**
+## Conclusion
 
-The non-refundable category had a very high cancellation rate and should be investigated further from a revenue and booking-policy perspective.
+This project demonstrates how Microsoft Excel can be used to analyze a large hotel booking dataset, identify cancellation patterns, compare booking characteristics, and communicate findings through a dashboard.
 
----
+The analysis highlights differences in cancellation rates across hotel types, lead-time categories, deposit types, market segments, distribution channels, and customer types. These insights can help guide further investigation and support more informed decisions about booking management and hotel operations.
 
-## 5. Groups had the highest meaningful cancellation rate among market segments
-
-Cancellation rates included:
-
-* Groups → **61.06%**
-* Online TA → **36.72%**
-* Offline TA/TO → **34.32%**
-* Aviation → **21.94%**
-* Corporate → **18.73%**
-* Direct → **15.34%**
-* Complementary → **13.06%**
-
-The `Undefined` category was excluded from the cancellation-rate comparison because it contained only **2 bookings**, making its 100% cancellation rate unreliable for business interpretation.
-
----
-
-## 6. Transient customers had the highest cancellation rate
-
-Cancellation rates by customer type:
-
-* Transient → **40.75%**
-* Contract → **30.96%**
-* Transient-Party → **25.43%**
-* Group → **10.23%**
-
-Transient customers represent both a large booking segment and a higher cancellation-risk segment.
-
----
-
-## 7. Online Travel Agencies generated the largest booking volume
-
-Online Travel Agencies represented the largest share of bookings among the major market and distribution segments.
-
-This highlights the importance of OTA relationships while also showing the need to manage dependency and cancellation risk.
-
----
-
-## 8. August recorded the highest booking demand
-
-Monthly booking analysis showed **August** as the highest-demand month.
-
-This seasonal pattern can support:
-
-* Staffing decisions
-* Pricing strategies
-* Capacity planning
-* Promotional planning
-
----
-
-## 9. Previous cancellation behavior is an important risk indicator
-
-Customers with previous cancellation history showed substantially different cancellation behavior from customers without previous cancellations.
-
-This suggests that historical customer behavior can be useful when assessing reservation risk.
-
----
-
-## 10. Distribution channels showed different cancellation patterns
-
-Cancellation rates by distribution channel included:
-
-* TA/TO → **41.03%**
-* Corporate → **22.08%**
-* GDS → **19.17%**
-* Direct → **17.46%**
-
-TA/TO bookings showed the highest meaningful cancellation rate among the major distribution channels.
-
----
-
-# Business Recommendations
-
-## 1. Strengthen cancellation management for long-lead bookings
-
-Bookings made far in advance showed substantially higher cancellation rates.
-
-Hotels could consider:
-
-* Deposit requirements
-* Flexible but controlled cancellation policies
-* Confirmation reminders
-* Reconfirmation campaigns
-
----
-
-## 2. Monitor high-risk customer segments
-
-Transient customers showed a high cancellation rate.
-
-Hotels can use historical booking behavior and customer type to identify reservations that may require additional confirmation.
-
----
-
-## 3. Review group booking policies
-
-The Groups market segment had a high cancellation rate.
-
-Hotels should review:
-
-* Group cancellation policies
-* Deposit requirements
-* Contract terms
-* Advance confirmation procedures
-
----
-
-## 4. Improve OTA and TA/TO cancellation management
-
-OTAs and TA/TO channels generate substantial booking volume but also show meaningful cancellation risk.
-
-Hotels should balance:
-
-* Distribution reach
-* Commission costs
-* Cancellation risk
-* Direct-booking opportunities
-
----
-
-## 5. Use seasonal demand patterns for planning
-
-High-demand months such as August can be used for:
-
-* Revenue management
-* Staffing
-* Inventory planning
-* Capacity management
-
-Lower-demand periods can be targeted with appropriate promotional strategies.
-
----
-
-## 6. Use customer history for reservation-risk assessment
-
-Previous cancellation behavior can help hotels identify customers or reservations that may have higher cancellation risk.
-
-This can support more targeted reservation-management strategies.
-
----
-
-# Dashboard
-
-The final Excel dashboard provides a consolidated view of booking demand and cancellation behavior.
-
-## Key Performance Indicators
-
-* Total Bookings
-* Total Cancellations
-* Overall Cancellation Rate
-* Average Lead Time
-* Average Stay Duration
-
-## Booking Demand
-
-* Monthly Booking Demand
-* Bookings by Hotel Type
-* Bookings by Customer Type
-* Bookings by Market Segment
-* Top 10 Countries by Booking
-
-## Cancellation Analysis
-
-* Cancellation Rate by Lead Time Category
-* Cancellation Rate by Deposit Type
-* Cancellation Rate by Market Segment
-* Cancellation Rate by Customer Type
-* Cancellation Rate by Hotel Type
-
----
-
-# Key Project Metrics
-
-| Metric                                              |              Value |
-| --------------------------------------------------- | -----------------: |
-| Total Bookings                                      |            119,390 |
-| Total Cancellations                                 |             44,224 |
-| Cancellation Rate                                   |             37.04% |
-| Average Lead Time                                   |        104.01 days |
-| Average Stay Duration                               |          3.43 days |
-| City Hotel Bookings                                 |             79,330 |
-| Resort Hotel Bookings                               |             40,060 |
-| City Hotel Cancellation Rate                        |             41.73% |
-| Resort Hotel Cancellation Rate                      |             27.76% |
-| Highest Cancellation Lead-Time Group                |          181+ days |
-| Highest Lead-Time Cancellation Rate                 |             57.01% |
-| Highest Meaningful Market-Segment Cancellation Rate |    Groups — 61.06% |
-| Highest Customer-Type Cancellation Rate             | Transient — 40.75% |
-| Highest Distribution-Channel Cancellation Rate      |     TA/TO — 41.03% |
-
----
-
-# Dashboard Preview
-
-The interactive Excel dashboard summarizes booking demand, customer behavior, and cancellation patterns.
-
-### Dashboard Overview
-
-![Dashboard Overview](./images/Screenshot%20(146).png)
-
-### Booking Demand Analysis
-![Booking Demand — Monthly Booking Demand and Hotel Type](./images/Screenshot%20(147).png)
-
-![Booking Demand — Customer Type and Market Segment](./images/Screenshot%20(148).png)
-
-![Booking Demand — Top 10 Countries](./images/Screenshot%20(149).png)
-
-![Cancellation Analysis — Lead Time Category and Deposit Type](./images/Screenshot%20(150).png)
-
-![Cancellation Analysis — Market Segment and Customer Type](./images/Screenshot%20(151).png)
-
-![Cancellation Analysis — Hotel Type](./images/Screenshot%20(152).png)
-
----
-
-# Project Files
-
-The repository contains the following main files:
-
-```text
-Hotel-Booking-Demand-Analysis/
-│
-├── README.md
-│
-├── Hotel_Booking_Demand_Analysis.xlsx
-│
-└── Images/
-    ├── Screenshot(146).png
-    ├── Screenshot(147).png
-    ├── Screenshot(148).png
-    ├── Screenshot(149).png
-    ├── Screenshot(150).png
-    ├── Screenshot(151).png
-    └── Screenshot(152).png
-```
-
----
-
-# Conclusion
-
-This project demonstrates how hotel booking data can be transformed into actionable business insights through data cleaning, feature engineering, exploratory analysis, visualization, and business-focused interpretation.
-
-The analysis identified important relationships between cancellations and factors such as:
-
-* Lead time
-* Deposit type
-* Customer type
-* Market segment
-* Hotel type
-* Distribution channel
-* Previous cancellation behavior
-
-The results show that longer lead times are associated with substantially higher cancellation rates, City Hotels have higher cancellation rates than Resort Hotels, transient customers have relatively high cancellation risk, and certain booking channels and market segments require closer cancellation management.
-
-The final Excel dashboard provides a concise business view of booking demand and cancellation behavior, helping hotel management identify high-risk booking patterns, improve occupancy planning, and develop more effective cancellation and revenue-management strategies.
-
-Overall, this project demonstrates an end-to-end **business data analytics workflow**, from raw data assessment and quality investigation through exploratory analysis, visualization, business insights, and actionable recommendations.
+**Project type:** Data Analytics Portfolio Project  
+**Primary tool:** Microsoft Excel  
+**Repository:** [Hotel Booking Demand Analysis on GitHub](https://github.com/Nasiraziz123/hotel-booking-demand-analysis)
